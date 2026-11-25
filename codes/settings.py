@@ -22,7 +22,7 @@ bulletSpeed = 20
 bulletOffset = 25
 
 # enemies
-enemySpawnDistance = 800
+enemySpawnDistance = 600
 progressingMultiplier = 1.5
 firstWaveMinimum = 50
 

@@ -11,15 +11,16 @@ def createParticle(x, y):
 
     for i in range(random.randint(10, 15)):
         particleAngle = random.uniform(0, 2 * math.pi)
-        particleSpeed = 3
+        particleSpeed = random.uniform(1.5, 5)
 
         particleList.append({
             'x': x,
             'y': y,
             'velocityX': math.cos(particleAngle) * particleSpeed,
             'velocityY': math.sin(particleAngle) * particleSpeed,
+            'size': random.randint(3, 8),
             'age': 0,
-            'lifetime': 40
+            'lifetime': random.randint(25, 60)
         })
 
 
@@ -35,7 +36,7 @@ def updateParticles():
         pygame.draw.rect(
             settings.screen,
             (255, 255, 255),
-            (int(particle['x']), int(particle['y']), 5, 5)
+            (int(particle['x']), int(particle['y']), particle['size'], particle['size'])
         )
 
         if particle['age'] >= particle['lifetime']:
