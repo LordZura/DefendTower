@@ -33,8 +33,7 @@ def bulletCollision():
 
                 enemy['health'] -= gameData.bulletDamage
                 sounds.playSound(sounds.hitSound)
-                particles.createParticle(enemy['x'], enemy['y'])
-
+                particles.createParticle(enemy['x'], enemy['y'], "hit")
 
                 # checks bullet penetration
                 if bullet[3] >= 1:
@@ -47,6 +46,7 @@ def bulletCollision():
                     gameData.enemies.remove(enemy)
                     gameData.points += enemy['points']
                     sounds.playSound(sounds.killSound)
+                    particles.createParticle(enemy['x'], enemy['y'], "kill")
 
                 # one bullet can only hit one new enemy per frame
                 break
@@ -56,7 +56,7 @@ def enemyCollision():
     for enemy in gameData.enemies[:]:
         distanceX = gameData.playerX - enemy['x']
         distanceY = gameData.playerY - enemy['y']
-
+    
         distance = math.sqrt(distanceX ** 2 + distanceY ** 2)
 
         if distance <= 25 + enemy['radius']:
