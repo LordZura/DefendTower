@@ -1,3 +1,4 @@
+
 import pygame
 import random
 import math
@@ -5,6 +6,14 @@ import settings
 
 
 particleList = []
+
+particleColors = [
+    (255, 255, 255),
+    (255, 240, 180),
+    (255, 200, 80),
+    (255, 140, 50),
+    (230, 75, 40)
+]
 
 
 def createParticle(x, y):
@@ -25,7 +34,8 @@ def createParticle(x, y):
             'gravity': random.uniform(0.05, 0.15),
             'friction': random.uniform(0.98, 0.995),
             'age': 0,
-            'lifetime': random.randint(25, 60)
+            'lifetime': random.randint(25, 60),
+            'color': random.choice(particleColors)
         })
 
 
@@ -56,7 +66,7 @@ def updateParticles():
         alpha = int(255 * (1 - progress))
 
         particleSurface = pygame.Surface((currentWidth, currentHeight), pygame.SRCALPHA)
-        particleSurface.fill((255, 255, 255, alpha))
+        particleSurface.fill((*particle['color'], alpha))
 
         rotatedSurface = pygame.transform.rotate(particleSurface, particle['rotation'])
         particleRect = rotatedSurface.get_rect(center=(int(particle['x']), int(particle['y'])))
