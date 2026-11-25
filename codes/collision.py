@@ -3,6 +3,7 @@ import math
 import settings
 import gameData
 import sounds
+import particles
 
 def bulletCollision():
     # checks every bullet against every enemy
@@ -32,6 +33,7 @@ def bulletCollision():
 
                 enemy['health'] -= gameData.bulletDamage
                 sounds.playSound(sounds.hitSound)
+                particles.createParticle(enemy['x'], enemy['y'])
 
 
                 # checks bullet penetration
