@@ -45,13 +45,20 @@ def updateParticles():
 
         particle['age'] += 1
 
-        particleSurface = pygame.Surface((particle['width'], particle['height']), pygame.SRCALPHA)
-        particleSurface.fill((255, 255, 255))
+        if particle['age'] >= particle['lifetime']:
+            particleList.remove(particle)
+            continue
+
+        progress = particle['age'] / particle['lifetime']
+
+        currentWidth = max(1, int(particle['width'] * (1 - progress)))
+        currentHeight = max(1, int(particle['height'] * (1 - progress)))
+        alpha = int(255 * (1 - progress))
+
+        particleSurface = pygame.Surface((currentWidth, currentHeight), pygame.SRCALPHA)
+        particleSurface.fill((255, 255, 255, alpha))
 
         rotatedSurface = pygame.transform.rotate(particleSurface, particle['rotation'])
         particleRect = rotatedSurface.get_rect(center=(int(particle['x']), int(particle['y'])))
 
         settings.screen.blit(rotatedSurface, particleRect)
-
-        if particle['age'] >= particle['lifetime']:
-            particleList.remove(particle)
