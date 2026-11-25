@@ -18,7 +18,10 @@ def createParticle(x, y):
             'y': y,
             'velocityX': math.cos(particleAngle) * particleSpeed,
             'velocityY': math.sin(particleAngle) * particleSpeed,
-            'size': random.randint(3, 8),
+            'width': random.randint(3, 8),
+            'height': random.randint(2, 5),
+            'rotation': random.uniform(0, 360),
+            'rotationSpeed': random.uniform(-8, 8),
             'gravity': random.uniform(0.05, 0.15),
             'friction': random.uniform(0.98, 0.995),
             'age': 0,
@@ -38,13 +41,17 @@ def updateParticles():
         particle['velocityX'] *= particle['friction']
         particle['velocityY'] *= particle['friction']
 
+        particle['rotation'] += particle['rotationSpeed']
+
         particle['age'] += 1
 
-        pygame.draw.rect(
-            settings.screen,
-            (255, 255, 255),
-            (int(particle['x']), int(particle['y']), particle['size'], particle['size'])
-        )
+        particleSurface = pygame.Surface((particle['width'], particle['height']), pygame.SRCALPHA)
+        particleSurface.fill((255, 255, 255))
+
+        rotatedSurface = pygame.transform.rotate(particleSurface, particle['rotation'])
+        particleRect = rotatedSurface.get_rect(center=(int(particle['x']), int(particle['y'])))
+
+        settings.screen.blit(rotatedSurface, particleRect)
 
         if particle['age'] >= particle['lifetime']:
             particleList.remove(particle)
