@@ -44,7 +44,6 @@ while running and not gameData.lost:
 
 
     render.render()
-    coolCursor.update()
     collision.bulletCollision()
     player.removeOffscreenBullets()
     collision.enemyCollision()

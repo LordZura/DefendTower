@@ -30,7 +30,7 @@ def createEnemy():
     angle = random.uniform(0, 2 * math.pi)
     enemyDistance = random.uniform(settings.enemySpawnDistance, settings.enemySpawnDistance * 2.2)
 
-    # spawn relative to the center of the screen
+
     enemyX = gameData.playerX + math.cos(angle) * enemyDistance
     enemyY = gameData.playerY + math.sin(angle) * enemyDistance
 
@@ -53,6 +53,7 @@ def createEnemy():
 
 def drawEnemy():
     for enemy in gameData.enemies:
+
         angle = enemy['angle']
         speed = enemy['speed']
 

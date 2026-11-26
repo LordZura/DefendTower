@@ -56,8 +56,9 @@ def enemyCollision():
     for enemy in gameData.enemies[:]:
         distanceX = gameData.playerX - enemy['x']
         distanceY = gameData.playerY - enemy['y']
-    
+
         distance = math.sqrt(distanceX ** 2 + distanceY ** 2)
 
         if distance <= 25 + enemy['radius']:
+            enemy['speed'] = 0
             gameData.playerHealth -= enemy['damage']
