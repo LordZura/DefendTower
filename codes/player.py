@@ -5,6 +5,7 @@ import pygame
 import settings
 import gameData
 import coolCursor
+import sounds
 
 
 lastRegen = pygame.time.get_ticks()
@@ -74,6 +75,7 @@ def healthCheck():
 
     if gameData.playerHealth <= 0:
         lose()
+        return
 
     # checks if player has regeneration
     if gameData.regen <= 0:
@@ -98,3 +100,4 @@ def healthCheck():
 
 def lose():
     gameData.lost = True
+    sounds.playSound(sounds.loseSound)

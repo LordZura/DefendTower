@@ -7,7 +7,7 @@ import particles
 
 def bulletCollision():
     # checks every bullet against every enemy
-    for bullet in gameData.bullets[:]:
+    for bullet in gameData.bullets[:]:  
         bulletX = bullet[0]
         bulletY = bullet[1]
 
@@ -21,7 +21,7 @@ def bulletCollision():
             enemyY = enemy['y']
 
             distanceX = bulletX - enemyX
-            distanceY = bulletY - enemyY
+            distanceY = bulletY - enemyY 
 
             distance = math.sqrt(distanceX ** 2 + distanceY ** 2)
 

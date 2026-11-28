@@ -44,6 +44,7 @@ def createEnemy():
         'y': enemyY,
         'speed': enemySpeed,
         'health': enemyHealth,
+        'maxHealth': enemyHealth,
         'radius': enemyRadius,
         'angle': moveAngle,
         'points': enemyPoints,
@@ -68,9 +69,12 @@ def drawEnemy():
 
         enemyRadius = enemy['radius']
 
+        healthPercent = max(0, enemy['health']) / enemy['maxHealth']
+        enemyColor = (int(110 + 145 * healthPercent), 0, 0)
+
         pygame.draw.circle(
             settings.screen,
-            (255, 0, 0),
+            enemyColor,
             (int(enemyX), int(enemyY)),
             enemyRadius
         )

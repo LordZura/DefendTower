@@ -6,6 +6,7 @@ pygame.font.init()
 font = pygame.font.Font(None, 36)
 menuFont = pygame.font.Font(None, 30)
 buttonFont = pygame.font.Font(None, 24)
+titleFont = pygame.font.Font(None, 72)
 
 screenX = 800
 screenY = 800
@@ -33,6 +34,12 @@ buttonBorder = (100, 100, 115)
 menuTextColor = (255, 255, 255)
 buttonOffset = 15
 buttonGap = 80
+buttonHoverColor = (75, 75, 90)
+affordableColor = (255, 210, 80)
+unaffordableColor = (130, 130, 140)
+
+healthBarWidth = 220
+healthBarHeight = 20
 
 button1Cost = 20
 button2Cost = 20

@@ -9,20 +9,35 @@ import collision
 import render
 import menu
 import sounds
+import particles
 
 running = True
+paused = False
 clock = pygame.time.Clock()
 pygame.mouse.set_visible(False)
 
-while running and not gameData.lost:
+while running:
     # check if player exits
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:    
             mouseX, mouseY = pygame.mouse.get_pos()
-            if mouseX > settings.screenX:
+            if mouseX > settings.screenX and not paused and not gameData.lost:
                 menu.buttonClickCheck()
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_p and not gameData.lost:
+                paused = not paused
+                if paused:
+                    render.drawOverlay("PAUSED", ["Press P to continue"])
+            if event.key == pygame.K_r and gameData.lost:
+                gameData.reset()
+                particles.particleList.clear()
+
+    if paused or gameData.lost:
+        pygame.display.flip()
+        clock.tick(60)
+        continue
 
     mouseHeld = pygame.mouse.get_pressed()
 
@@ -48,6 +63,12 @@ while running and not gameData.lost:
     player.removeOffscreenBullets()
     collision.enemyCollision()
     player.healthCheck()
+
+    if gameData.lost:
+        render.drawOverlay("GAME OVER", [
+            f"You reached wave {gameData.currentWave}",
+            "Press R to restart"
+        ])
 
     pygame.display.flip()
 

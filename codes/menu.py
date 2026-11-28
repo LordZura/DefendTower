@@ -29,26 +29,32 @@ def drawMenu():
     settings.screen.blit(menuTitle, (settings.screenX + 35, 30))
 
     # upgrade buttons
-    drawButton("Increase Damage", settings.screenX + settings.buttonOffset, 100)
-    drawButton("Increase Fire Rate", settings.screenX + settings.buttonOffset, 100 + settings.buttonGap)
-    drawButton("Regeneration", settings.screenX + settings.buttonOffset, 100 + settings.buttonGap*2)
-    drawButton("Penetration", settings.screenX + settings.buttonOffset, 100 + settings.buttonGap*3)
+    drawButton("Increase Damage", "damage", buttonRect1)
+    drawButton("Increase Fire Rate", "firerate", buttonRect2)
+    drawButton("Regeneration", "regeneration", buttonRect3)
+    drawButton("Penetration", "penetration", buttonRect4)
 
 
-def drawButton(buttonText, buttonX, buttonY):
+def drawButton(buttonText, upgradeType, buttonRect):
+
+    buttonColor = settings.buttonColor
+
+    if buttonRect.collidepoint(pygame.mouse.get_pos()):
+        buttonColor = settings.buttonHoverColor
 
     # button background
     pygame.draw.rect(
         settings.screen,
-        settings.buttonColor,
-        (buttonX, buttonY, buttonWidth, buttonHeight)
+        buttonColor,
+        buttonRect,
+        border_radius = 5
     )
 
     # button border
     pygame.draw.rect(
         settings.screen,
         settings.buttonBorder,
-        (buttonX, buttonY, buttonWidth, buttonHeight),
+        buttonRect,
         3,
         border_radius = 5
     )
@@ -56,39 +62,50 @@ def drawButton(buttonText, buttonX, buttonY):
     # button text
     text = settings.buttonFont.render(buttonText, True, settings.menuTextColor)
 
-    textX = buttonX + (buttonWidth - text.get_width()) // 2
-    textY = buttonY + (buttonHeight - text.get_height()) // 2
+    textX = buttonRect.x + (buttonWidth - text.get_width()) // 2
+    textY = buttonRect.y + 10
 
     settings.screen.blit(text, (textX, textY))
+
+    cost = gameData.upgradeCosts[upgradeType]
+
+    costColor = settings.unaffordableColor
+
+    if cost <= gameData.points:
+        costColor = settings.affordableColor
+
+    costText = settings.buttonFont.render(f"Cost: {cost}", True, costColor)
+
+    costX = buttonRect.x + (buttonWidth - costText.get_width()) // 2
+    costY = buttonRect.y + 31
+
+    settings.screen.blit(costText, (costX, costY))
 
 
 def buttonClickCheck():
     mouseXY = pygame.mouse.get_pos()
     
     if buttonRect1.collidepoint(mouseXY):
-        if settings.button1Cost <= gameData.points:
-            upgrades.upgrade("damage")
-            gameData.points -= settings.button1Cost
-        else:
-            purchaseFailed()
+        buyUpgrade("damage")
     elif buttonRect2.collidepoint(mouseXY):
-        if settings.button2Cost <= gameData.points:
-            upgrades.upgrade("firerate")
-            gameData.points -= settings.button2Cost
-        else:
-            purchaseFailed()
+        buyUpgrade("firerate")
     elif buttonRect3.collidepoint(mouseXY):
-        if settings.button3Cost <= gameData.points:
-            upgrades.upgrade("regeneration")
-            gameData.points -= settings.button3Cost
-        else:
-            purchaseFailed()
+        buyUpgrade("regeneration")
     elif buttonRect4.collidepoint(mouseXY):
-        if settings.button4Cost <= gameData.points:
-            upgrades.upgrade("penetration")
-            gameData.points -= settings.button4Cost
-        else:
-            purchaseFailed()
+        buyUpgrade("penetration")
+
+
+def buyUpgrade(upgradeType):
+    cost = gameData.upgradeCosts[upgradeType]
+
+    if cost <= gameData.points:
+        upgrades.upgrade(upgradeType)
+        gameData.points -= cost
+        gameData.upgradeCosts[upgradeType] = int(cost * settings.buttonCostMultiplier)
+        sounds.playSound(sounds.purchaseSound)
+    else:
+        purchaseFailed()
+
 
 def purchaseFailed():
     sounds.playSound(sounds.purchaseFailed)
